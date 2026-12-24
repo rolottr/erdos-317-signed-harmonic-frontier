@@ -1,0 +1,36 @@
+Running as unit: run-rbdc4742f5e2b47e9950245eb2df4813b.scope; invocation ID: bed5355e823044939056e0c1abc2f144
+PART2 N=10000000000 pi=455052511 | A(odd-sieve,33 rungs): 17.93s p1_hits=1 both_hits=0 | B(mod30-disjoint,36 rungs): 11.96s p1_hits=5 both_hits=0
+LADDER_A_SUMMARY:
+  A[0] [50, 85] p1=47 p2=43 min_B_cert>=7 p1_hits=1 both_hits=0
+  A[1] [86, 154] p1=83 p2=79 min_B_cert>=17 p1_hits=0 both_hits=0
+  A[2] [155, 279] p1=151 p2=149 min_B_cert>=16 p1_hits=0 both_hits=0
+  A[3] [280, 504] p1=277 p2=271 min_B_cert>=12 p1_hits=0 both_hits=0
+  A[4] [505, 909] p1=503 p2=499 min_B_cert>=18 p1_hits=0 both_hits=0
+  A[5] [910, 1638] p1=907 p2=887 min_B_cert>=21 p1_hits=0 both_hits=0
+  A[6] [1639, 2950] p1=1637 p2=1627 min_B_cert>=135 p1_hits=0 both_hits=0
+  A[7] [2951, 5311] p1=2939 p2=2927 min_B_cert>=111 p1_hits=0 both_hits=0
+  A[8] [5312, 9561] p1=5309 p2=5303 min_B_cert>=74 p1_hits=0 both_hits=0
+  A[9] [9562, 17211] p1=9551 p2=9547 min_B_cert>=230 p1_hits=0 both_hits=0
+  A[10] [17212, 30981] p1=17209 p2=17207 min_B_cert>=249 p1_hits=0 both_hits=0
+  A[11] [30982, 55767] p1=30977 p2=30971 min_B_cert>=295 p1_hits=0 both_hits=0
+  A[12] [55768, 100382] p1=55763 p2=55733 min_B_cert>=391 p1_hits=0 both_hits=0
+  A[13] [100383, 180689] p1=100379 p2=100363 min_B_cert>=255 p1_hits=0 both_hits=0
+  A[14] [180690, 325242] p1=180679 p2=180667 min_B_cert>=764 p1_hits=0 both_hits=0
+  A[15] [325243, 585437] p1=325231 p2=325229 min_B_cert>=1213 p1_hits=0 both_hits=0
+  A[16] [585438, 1053788] p1=585437 p2=585413 min_B_cert>=1585 p1_hits=0 both_hits=0
+  A[17] [1053789, 1896820] p1=1053769 p2=1053757 min_B_cert>=1498 p1_hits=0 both_hits=0
+  A[18] [1896821, 3414277] p1=1896781 p2=1896767 min_B_cert>=3213 p1_hits=0 both_hits=0
+  A[19] [3414278, 6145700] p1=3414269 p2=3414259 min_B_cert>=3634 p1_hits=0 both_hits=0
+  A[20] [6145701, 11062261] p1=6145697 p2=6145693 min_B_cert>=4547 p1_hits=0 both_hits=0
+  A[21] [11062262, 19912071] p1=11062243 p2=11062231 min_B_cert>=3381 p1_hits=0 both_hits=0
+  A[22] [19912072, 35841729] p1=19912033 p2=19912027 min_B_cert>=16584 p1_hits=0 both_hits=0
+  A[23] [35841730, 64515114] p1=35841703 p2=35841697 min_B_cert>=16889 p1_hits=0 both_hits=0
+  A[24] [64515115, 116127207] p1=64515109 p2=64515107 min_B_cert>=21617 p1_hits=0 both_hits=0
+  A[25] [116127208, 209028974] p1=116127203 p2=116127191 min_B_cert>=19717 p1_hits=0 both_hits=0
+  A[26] [209028975, 376252155] p1=209028959 p2=209028931 min_B_cert>=80220 p1_hits=0 both_hits=0
+  A[27] [376252156, 677253880] p1=376252127 p2=376252111 min_B_cert>=42931 p1_hits=0 both_hits=0
+  A[28] [677253881, 1219056985] p1=677253847 p2=677253833 min_B_cert>=87704 p1_hits=0 both_hits=0
+  A[29] [1219056986, 2194302574] p1=1219056983 p2=1219056973 min_B_cert>=55814 p1_hits=0 both_hits=0
+  A[30] [2194302575, 3949744635] p1=2194302569 p2=2194302529 min_B_cert>=166733 p1_hits=0 both_hits=0
+  A[31] [3949744636, 7109540344] p1=3949744583 p2=3949744541 min_B_cert>=38285 p1_hits=0 both_hits=0
+  A[32] [7109540345, 10000000000] p1=7109540329 p2=7109540293 min_B_cert>=245385 p1_hits=0 both_hits=0
