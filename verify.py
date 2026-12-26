@@ -5,7 +5,7 @@ Stdlib-only deterministic verifier for Erdos Problem #317:
           for all n = 1..55 (extending the prior n = 24 frontier by 31 new exact terms).
   Part 2: Dual-sieve, disjoint-ladder prime-obstruction certification that
           B(n) >= 2 for all 5 <= n <= 10,000,000,000 (E intersect [1, 10^10] = {1,2,3,4},
-          extending prior 200,000 / 1,000,000 frontiers by 10,000x-50,000x).
+          a 100-fold extension past Yi Yu's [5, 10^8] certification, DOI 10.5281/zenodo.25014739).
 
 Checks performed (pure Python stdlib, < 2 seconds):
   1. Pure-Python exact signed-bitset DP recomputation of M(n) and B(n) for n = 1..12.

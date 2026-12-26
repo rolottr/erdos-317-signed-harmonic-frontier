@@ -10,11 +10,11 @@ $$M(n) = \min \left\{ \left| \sum_{k=1}^{n} \frac{\delta_k}{k} \right| > 0 \;:\;
 ### Prior Baselines
 
 - **Part 1 (exact $M(n)$):** `TWildberger/erdos-317-389-301-sweeps` computed exact $M(n)$ for $1 \le n \le 24$ via Meet-in-the-Middle, finding $\max_{n \le 24} 2^n M(n) \approx 7.873580$ at $n = 21$ and $2^{24} M(24) \approx 1.250247$.
-- **Part 2 ($E = \{n : B(n) = 1\}$):** The EPAD working report & `AOZHIER/erdos-317-part2` certified $E \cap [1, 200{,}000] = \{1,2,3,4\}$ (using 18,117 interval certificates); `shravanpahune3/erdos317-supplement` certified $E \cap [1, 1{,}000{,}000] = \{1,2,3,4\}$.
+- **Part 2 ($E = \{n : B(n) = 1\}$):** The EPAD working report & `AOZHIER/erdos-317-part2` certified $E \cap [1, 200{,}000] = \{1,2,3,4\}$ (using 18,117 interval certificates); `shravanpahune3/erdos317-supplement` certified $E \cap [1, 1{,}000{,}000] = \{1,2,3,4\}$; and **Yi Yu's preprint** (9 December 2026, DOI [`10.5281/zenodo.25014739`](https://doi.org/10.5281/zenodo.25014739)) already certified $[5, 10^8]$, establishing $E \cap [1, 10^8] = \{1,2,3,4\}$.
 
 ### Main Results
 
-#### 1. Part 2 — 10,000x–50,000x Frontier Extension: $E \cap [1, 10^{10}] = \{1, 2, 3, 4\}$
+#### 1. Part 2 — 100-Fold Extension Beyond $10^8$: $E \cap [1, 10^{10}] = \{1, 2, 3, 4\}$
 Using an elementary top-band prime-obstruction theorem: for **every** prime $p \in (n/2, n]$, any positive signed sum $|\sum_{k=1}^n \delta_k (L_n/k)| = b > 0$ satisfies $\delta_p (L_n / p) \equiv \pm b \pmod p$, which forces
 $$B(n) \ge r(n, p) := \min\big((L_n / p) \bmod p,\; p - ((L_n / p) \bmod p)\big).$$
 Rather than computing the giant integer $L_n$, we cover $[50, 10^{10}]$ with a compact geometric ladder of overlapping top-band prime pairs $(p_1, p_2)$ ($p_2 < p_1 \le \text{lo} \le \text{hi} \le 2 p_2 - 1$), tracking $(L_n / p_i) \bmod p_i$ directly in 64-bit modular arithmetic as prime powers stream past:
