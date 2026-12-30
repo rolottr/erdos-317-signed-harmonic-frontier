@@ -1,11 +1,109 @@
 # Erdős Problem #317 — Exact Signed Harmonic Minima Through $n = 55$ and $B(n) \ge 2$ Certified Through $10^{10}$
 
+**Version 0.2.0** · Nicolas Fernando Martini <nmartini.dev@gmail.com> · [Apache 2.0](LICENSE)
+
+**Both upstream questions of Erdős #317 remain open.** This release adds
+[19 Lean theorems](lean/RESULT.md) and [two finite verification packets](packets/)
+to the original C++ programs, data and Python verifier. The Lean results are
+independently stated partial results. The computations use exact integer
+comparisons and do not establish either asymptotic claim.
+
 ## Overview
 
 [Erdős Problem #317](https://www.erdosproblems.com/317) asks two questions about signed harmonic sums with coefficients $\delta_k \in \{-1, 0, +1\}$:
 $$M(n) = \min \left\{ \left| \sum_{k=1}^{n} \frac{\delta_k}{k} \right| > 0 \;:\; \delta_k \in \{-1, 0, +1\} \right\}, \qquad B(n) = L_n \cdot M(n), \quad L_n = \operatorname{lcm}(1, \dots, n).$$
 1. **Part 1:** Does there exist a constant $c > 0$ such that $M(n) < c / 2^n$ (equivalently $2^n M(n) < c$) for all $n \ge 1$?
 2. **Part 2:** Is $B(n) > 1$ (equivalently $M(n) > 1 / L_n$) for all sufficiently large $n$?
+
+## What v0.2.0 adds
+
+### Packing and gaps
+
+Let $V_n$ be the set of distinct signed sums, including zero. For
+$n<K(m+1)$, any finite subset of $V_n$ of diameter less than $1/L_m$
+has at most $3^{(K-1)\pi(n)}$ points. To see the counting mechanism,
+record the coefficients only at denominators that do not divide $L_m$.
+Two sums with the same record differ by a multiple of $1/L_m$, so they
+must agree inside the interval. Each exceptional denominator is a
+multiple of the smallest power $p^e>m$ of some prime $p$, with at most
+$K-1$ multiples per prime.
+
+[Local317.lean](lean/Local317.lean) uses this bound in `no_local_net`.
+For every fixed rational $c>0$, eventually every rational $t$ has a
+rational $z$ with $t\le z<t+2^{-\lfloor n/2\rfloor}$ and
+$|z-x|>c/2^n$ for every $x\in V_n$. The proof finds a gap near $t$.
+It gives no lower bound for the distance at $t$ itself.
+
+### A cubic condition and its limits
+
+Put $H=L_{\lfloor n/2\rfloor}$, $D=L_n/H$, $w_i=L_n/i$ and
+$C=\sum_{i=1}^n w_i^2$. For distinct indices $D\mid w_i w_j$.
+Thus the mixed terms vanish modulo $D$ when cubing a signed numerator.
+Since $\delta_i^3=\delta_i$, each $A=L_n|x|>0$ with $x\in V_n$ satisfies
+$$D\mid A(A^2-C).$$
+If $a,b$ are integers with $b|x|=a|y|$ for two nonzero signed sums,
+`ratio_integral` gives $H|x|b(a^2-b^2)\in\mathbb Z$.
+
+- **Part 1.** If the least positive cubic root $r_n$ has unbounded
+  $2^n r_n/L_n$, then no constant works (`refute_of_cubic`).
+- **Part 2.** If eventually $D\nmid 1-C$, then $B(n)>1$ eventually
+  (`strict_of_no_unit`).
+
+Both hypotheses remain open here. At $n=21$ the first positive root is
+attained and Lean proves $M(21)=874/232792560$. At $n=26$ the root 385
+fails a separate test modulo 13. A root need not lift to a signed sum.
+
+### Finite checks and reproduction
+
+The [local packet](packets/317_local/proof.md) checks 1,189,386 window
+starts and 33,774 pairs. The [compute packet](packets/e317_camp40_compute/report.md)
+combines ternary witnesses and modular lower bounds through $n=32$ and
+proves $2^{50}M(50)>160$ and $2^{100}M(100)>1159$ by finite searches.
+At $n=270$ the check only verifies a supplied cubic root.
+
+Use Bash, Python 3.10 or later, GNU coreutils and [Elan](https://github.com/leanprover/elan).
+From the repository root run
+
+```sh
+sha256sum --check SHA256SUMS
+./verify_finite.sh
+(cd lean && lake exe cache get)
+./verify_lean.sh
+```
+
+Lean and Mathlib are pinned to v4.34.1. The last command builds the
+library, replays the local module with `leanchecker` and audits all 19
+public theorems. Each uses exactly `propext`, `Classical.choice` and
+`Quot.sound`. The finite checks include negative controls, so expected
+violation messages appear during testing. The wrapper checks the original
+self-test for exit code 10 and both success markers. The original
+Python verifier checks the stored witnesses and ladder structure and
+recomputes smaller ranges. It does not rerun the full C++ searches.
+
+### Prior work checked on 30 December 2026
+
+[Erdős Ledger](https://erdosledger.com/problems/317),
+[Erdős Problems AI](https://erdosproblems.ai/problems/317) and
+[Erdős Problem a Day](https://erdosproblemaday.com/problem/317) list
+the problem as open. Both questions are marked open in
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/317.lean).
+[PR #7899](https://github.com/google-deepmind/formal-conjectures/pull/7899)
+proves the non-strict lower bound. Juan Beltran's
+[finite table](https://erdosproblemaday.com/submission/788227) reports
+exact scaled minima through 172. The comparisons below describe the
+original computations relative to their stated baselines.
+
+[Ao Yuan's v0.3.1 preprint](https://github.com/AOZHIER/erdos-317-part2)
+reports asymptotic spacing of at least $6/5-o(1)$ between exceptions on
+different lcm plateaus and short-interval results. The
+[five-record analysis](https://github.com/AOZHIER/erdos-317-part2/blob/main/manuscript/Records_FiveRecord_Bounds_zh.md)
+gives a quartic two-value divisibility relation in §1 and an exponent
+of 0.8699 in §2. [Open Math Agents PR #323648](https://github.com/lefttosolve2/open-math-agents/pull/323648)
+reduces part 2 to two eventual bounds on the normalized first and second
+moments of residues over primes $n/4<p\le n$, with weights $p^2$.
+The reduction assumes both estimates. We make no priority claim.
+
+## Original finite computations
 
 ### Prior Baselines
 
@@ -24,7 +122,7 @@ Rather than computing the giant integer $L_n$, we cover $[50, 10^{10}]$ with a c
   - Proves unconditionally **$B(n) \ge 2$ for every $5 \le n \le 10^{10}$** (and stronger explicit lower bounds per dyadic range, e.g., $B(n) \ge 7$ for $50 \le n \le 10^{10}$, $B(n) \ge 1{,}498$ for $1{,}053{,}789 \le n \le 10^{10}$, and $B(n) \ge 245{,}385$ for $7{,}109{,}540{,}345 \le n \le 10^{10}$).
 
 #### 2. Part 1 — Exact Signed Harmonic Minima $M(n)$ and $B(n)$ Extended from $n = 24$ to $n = 55$
-Using sound signed smooth-bitset collapse + 128-bit fixed-point pruning + exact GMP rational evaluation across two **disjoint** 6-prime smooth bases (`Impl A`: $\{2,3,5,7,11,13\}$ ascending vs `Impl B`: $\{2,3,5,7,11,17\}$ descending, agreeing **100%** on all 55 terms), we extend exact $M(n)$ and $B(n)$ by **31 brand-new terms** through $n = 55$ (`data/results_317.json`).
+Using sound signed smooth-bitset collapse + 128-bit fixed-point pruning + exact GMP rational evaluation across two **disjoint** 6-prime smooth bases (`Impl A`: $\{2,3,5,7,11,13\}$ ascending vs `Impl B`: $\{2,3,5,7,11,17\}$ descending, agreeing **100%** on all 55 terms), we extend exact $M(n)$ and $B(n)$ by **31 additional terms relative to the cited 24-term table** through $n = 55$ (`data/results_317.json`).
 
 Notably, $2^n M(n)$ surges to **$343.307193$ at $n = 55$** (**43.6x larger** than the prior maximum $7.873580$ through $n = 24$):
 
@@ -43,7 +141,7 @@ Notably, $2^n M(n)$ surges to **$343.307193$ at $n = 55$** (**43.6x larger** tha
 | $53$ | $1{,}565{,}081{,}019$ | $3{,}769/395{,}542{,}355{,}647{,}639{,}200$ | $85.826798$ |
 | **$55$** | **$1{,}565{,}081{,}019$** | **$3{,}769/395{,}542{,}355{,}647{,}639{,}200$** | **$343.307193$** |
 
-## Deterministic Verification
+### Original Python verifier
 
 ```sh
 python3 verify.py
@@ -57,6 +155,6 @@ python3 verify.py --self-test
 4. Full gap-free coverage, top-band inequality, and primality audit of the 33-rung $10^{10}$ witness-prime ladder.
 5. Negative-control `--self-test` (`CONTROL_OK`, 3 planted faults rejected with `VIOLATION:`, exit code `10`).
 
-## Scope & Honest Limitations
+### Scope
 
 Both Part 1 (exact $M(n)$ through $n = 55$) and Part 2 ($B(n) \ge 2$ through $n = 10^{10}$) are finite exact frontier extensions; the asymptotic questions of Erdős Problem #317 remain open.

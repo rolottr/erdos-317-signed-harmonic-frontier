@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use the proofs or computations."
+title: "Erdős Problem 317: Signed harmonic sums, local packing and cubic obstructions"
+type: software
+authors:
+  - family-names: Martini
+    given-names: Nicolas Fernando
+    email: nmartini.dev@gmail.com
+version: 0.2.0
+license: Apache-2.0
+repository-code: "https://github.com/rolottr/erdos-317-signed-harmonic-frontier"

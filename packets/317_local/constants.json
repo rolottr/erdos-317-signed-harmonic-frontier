@@ -1,0 +1,10 @@
+{
+  "constants": {
+    "cover": 512,
+    "pack": 13,
+    "pair": 7,
+    "pairs": 33774,
+    "windows": 1189386
+  },
+  "script_sha256": "dd67c9b4583b240c21286485c27d9b2e3b8fc9593f952e62c19c7f9f314798ff"
+}
